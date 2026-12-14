@@ -12,6 +12,7 @@ class Category extends Model
         'name_c',
         'description',
         'image_c',
+        'color_c'
     ];
 
     public function experiments()

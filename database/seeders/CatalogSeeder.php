@@ -10,17 +10,19 @@ class CatalogSeeder extends Seeder
 {
     public function run(): void
     {
-        $voda = Category::create([
-            'name_c' => 'Voda',
-            'description' => 'Experimenty zkoumající vlastnosti vody.',
-            'image_c' => 'images/categories/voda.png',
-        ]);
+    $voda = Category::create([
+        'name_c' => 'Voda',
+        'description' => 'Experimenty zkoumající vlastnosti vody.',
+        'image_c' => 'images/categories/voda.png',
+        'color_c' => '#97daf9'
+]);
 
-        $vzduch = Category::create([
-            'name_c' => 'Vzduch',
-            'description' => 'Experimenty zkoumající vlastnosti vzduchu.',
-            'image_c' => 'images/categories/vzduch.png',
-        ]);
+    $vzduch = Category::create([
+         'name_c' => 'Vzduch',
+         'description' => 'Experimenty zkoumající vlastnosti vzduchu.',
+         'image_c' => 'images/categories/vzduch.png',
+        'color_c' => '#b3f8d6'
+]);
 
         $experiment = Experiment::create([
             'title' => 'Sklenice vzhůru nohama',
