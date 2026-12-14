@@ -1,0 +1,163 @@
+/* Základní vzhled webu */
+
+body {
+    background-color: #ffffff;
+    color: #252b40;
+}
+
+.container {
+    max-width: 1200px;
+}
+
+header .site-logo,
+header .category-menu summary,
+header .category-menu a,
+header .search-button {
+    font-weight: 700;
+}
+
+/* Navigační lišta */
+
+.site-logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #5830a8;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    color: #5830a8;
+    background-color: #eeecfa;
+    padding: 8px;
+    border-radius: 12px;
+}
+
+.category-menu {
+    position: relative;
+}
+
+.category-menu summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #5830a8;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.category-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.category-menu summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+}
+
+.category-menu[open] summary::after {
+    transform: rotate(225deg);
+}
+
+.category-menu ul {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 180px;
+    padding: 8px;
+    margin-top: 10px;
+    list-style: none;
+    background-color: white;
+    border: 1px solid #e8e8ef;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    z-index: 100;
+}
+
+.category-menu a {
+    display: block;
+    padding: 10px 12px;
+    color: #5830a8;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.category-menu a:hover {
+    background-color: #eeecfa;
+}
+
+
+
+/* Vyhledávání */
+
+.search-input {
+    background-color: #f6f6fa;
+    border: 1px solid #e8e8ef;
+    border-radius: 10px;
+}
+
+.search-button {
+    background-color: #eeecfa;
+    color: #5830a8;
+    border-radius: 10px;
+}
+
+.search-button:hover {
+    background-color: #ded9f5;
+    color: #6254a3;
+}
+
+
+/* Úvodní stránka – uvítací panel */
+
+.hero-section {
+    background-color: #eeecfa;
+    border-radius: 24px;
+    padding: 48px;
+    margin-bottom: 40px;
+}
+
+.hero-section h1 {
+    color: #5830a8;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero-section p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+}
+
+
+/* Uvítací panel na mobilních zařízeních */
+
+@media (max-width: 767px) {
+    .hero-section {
+        padding: 24px;
+    }
+
+    .hero-section h1 {
+        font-size: 28px;
+    }
+
+    .hero-image {
+        margin-top: 24px;
+    }
+}
