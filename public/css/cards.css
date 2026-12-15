@@ -1,0 +1,47 @@
+/* Karty experimentů */
+
+.experiment-card {
+    display: block;
+    height: 100%;
+    background-color: white;
+    border: 1px solid #e8e8ef;
+    border-radius: 20px;
+    overflow: hidden;
+    color: #252b40;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.experiment-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+
+/* Obrázek experimentu */
+
+.experiment-card-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+
+/* Textová část karty */
+
+.experiment-card-text {
+    padding: 20px;
+}
+
+.experiment-card-text h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.experiment-card-text p {
+    font-size: 15px;
+    color: #6b7280;
+    margin-bottom: 0;
+}

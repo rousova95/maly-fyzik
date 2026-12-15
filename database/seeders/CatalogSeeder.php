@@ -33,7 +33,10 @@ $vzduch = Category::updateOrCreate(
     [
         'introduction' => 'Dokáže vzduch zabránit vylití vody ze sklenice?',
         'materials' => 'Sklenice, voda, pevný papír.',
-        'procedure' => 'Naplň sklenici vodou. Přikryj ji papírem, přidrž ho a otoč sklenici nad umyvadlem. Opatrně pusť papír.',
+        'procedure' => "Naplň sklenici vodou.
+            Přikryj sklenici pevným papírem.
+            Přidrž papír a otoč sklenici nad umyvadlem.
+            Opatrně pusť papír.",
         'result' => 'Papír zůstane na sklenici a voda se nevylije.',
         'explanation' => 'Atmosférický tlak pomáhá udržet papír na místě.',
         'image_e' => 'images/experiments/sklenice.jpg'

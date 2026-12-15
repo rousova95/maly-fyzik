@@ -2,40 +2,64 @@
 
 @section('title', $category->name_c . ' | Malý fyzik')
 
+@push('styles')
+    <link href="{{ asset('css/category.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/cards.css') }}" rel="stylesheet">
+@endpush
+
 @section('content')
 
-    <section>
-        <img src="{{ asset($category->image_c) }}"
-             alt="{{ $category->name_c }}">
+    <section class="category-hero"
+             style="--category-color: {{ $category->color_c }};">
 
-        <h1>{{ $category->name_c }}</h1>
+        <div class="row align-items-center">
+            <div class="col-12 col-md-8">
+                <h1>{{ $category->name_c }}</h1>
+                <p>{{ $category->description }}</p>
+            </div>
 
-        <p>{{ $category->description }}</p>
+            <div class="col-12 col-md-4 text-center">
+                <img class="category-hero-image"
+                     src="{{ asset($category->image_c) }}"
+                     alt="{{ $category->name_c }}">
+            </div>
+        </div>
+
     </section>
 
-    <section>
-        <h2>Experimenty</h2>
+    <section class="experiments-section">
 
-        @forelse ($experiments as $experiment)
+        <h2>Jaký pokus si dnes vybereš?</h2>
 
-            <a href="{{ route('experiment.show', $experiment->id) }}">
+        <div class="row g-4">
 
-                <article>
-                    <img src="{{ asset($experiment->image_e) }}"
-                         alt="{{ $experiment->title }}">
+            @forelse ($experiments as $experiment)
 
-                    <h3>{{ $experiment->title }}</h3>
+                <div class="col-12 col-md-6 col-lg-4">
 
-                    <p>{{ $experiment->introduction }}</p>
-                </article>
+                    <a class="experiment-card"
+                       href="{{ route('experiment.show', $experiment->id) }}">
 
-            </a>
+                        <img class="experiment-card-image"
+                             src="{{ asset($experiment->image_e) }}"
+                             alt="{{ $experiment->title }}">
 
-        @empty
+                        <div class="experiment-card-text">
+                            <h3>{{ $experiment->title }}</h3>
+                            <p>{{ $experiment->introduction }}</p>
+                        </div>
 
-            <p>V této kategorii zatím nejsou žádné experimenty.</p>
+                    </a>
 
-        @endforelse
+                </div>
+
+            @empty
+
+                <p>V této kategorii zatím nejsou žádné experimenty.</p>
+
+            @endforelse
+
+        </div>
 
     </section>
 

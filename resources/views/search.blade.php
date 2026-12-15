@@ -2,47 +2,74 @@
 
 @section('title', 'Vyhledávání | Malý fyzik')
 
+@push('styles')
+    <link href="{{ asset('css/cards.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/search.css') }}" rel="stylesheet">
+@endpush
+
 @section('content')
 
-    <h1>Výsledky vyhledávání</h1>
+    <section class="search-results">
 
-    @if ($query === '')
+        <h1>Výsledky vyhledávání</h1>
 
-        <p>Zadej hledaný výraz.</p>
+        @if ($query === '')
 
-    @else
+            <p>Zadej hledaný výraz.</p>
 
-        <p>Hledaný výraz: {{ $query }}</p>
+        @else
 
-        @forelse ($experiments as $experiment)
+            <p class="search-description">
+                Výsledky pro výraz: {{ $query }}
+            </p>
 
-            <a href="{{ route('experiment.show', $experiment->id) }}">
+            <div class="row g-4">
 
-                <article>
-                    <img src="{{ asset($experiment->image_e) }}"
-                         alt="{{ $experiment->title }}">
+                @forelse ($experiments as $experiment)
 
-                    <h2>{{ $experiment->title }}</h2>
+                    <div class="col-12 col-md-6 col-lg-4">
 
-                    <p>{{ $experiment->introduction }}</p>
+                        <a class="experiment-card"
+                           href="{{ route('experiment.show', $experiment->id) }}">
 
-                    <div>
-                        @foreach ($experiment->categories as $category)
+                            <img class="experiment-card-image"
+                                 src="{{ asset($experiment->image_e) }}"
+                                 alt="{{ $experiment->title }}">
 
-                            <span>{{ $category->name_c }}</span>
+                            <div class="experiment-card-text">
 
-                        @endforeach
+                                <h3>{{ $experiment->title }}</h3>
+                                <p>{{ $experiment->introduction }}</p>
+
+                                <div class="experiment-categories">
+
+                                    @foreach ($experiment->categories as $category)
+
+                                        <span class="category-tag"
+                                              style="--category-color: {{ $category->color_c }};">
+                                            {{ $category->name_c }}
+                                        </span>
+
+                                    @endforeach
+
+                                </div>
+
+                            </div>
+
+                        </a>
+
                     </div>
-                </article>
 
-            </a>
+                @empty
 
-        @empty
+                    <p>Nebyly nalezeny žádné odpovídající experimenty.</p>
 
-            <p>Nebyly nalezeny žádné odpovídající experimenty.</p>
+                @endforelse
 
-        @endforelse
+            </div>
 
-    @endif
+        @endif
+
+    </section>
 
 @endsection

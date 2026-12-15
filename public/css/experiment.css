@@ -1,0 +1,97 @@
+/* Detail experimentu */
+
+.experiment-detail {
+    margin-bottom: 48px;
+}
+
+.experiment-detail h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.experiment-introduction {
+    font-size: 18px;
+    color: #6b7280;
+    margin-bottom: 32px;
+}
+
+
+/* Hlavní fotografie */
+
+.experiment-detail-image {
+    display: block;
+    width: 100%;
+    max-height: 400px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 24px;
+}
+
+
+/* Jednotlivé části experimentu */
+
+.experiment-section {
+    border-top: 1px solid #e8e8ef;
+    padding: 24px 0;
+}
+
+.experiment-section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.experiment-section p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #6b7280;
+    margin-bottom: 0;
+}
+
+
+/* Číslovaný postup */
+
+.experiment-steps {
+    padding-left: 24px;
+    margin-bottom: 0;
+}
+
+.experiment-steps li {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #6b7280;
+    padding-left: 8px;
+    margin-bottom: 12px;
+}
+
+.experiment-steps li:last-child {
+    margin-bottom: 0;
+}
+
+.experiment-steps li::marker {
+    color: #5830a8;
+    font-weight: 700;
+}
+
+
+/* Mobilní zobrazení */
+
+@media (max-width: 767px) {
+   .experiment-detail h1 {
+    font-size: 22px;
+}
+
+    .experiment-introduction {
+        font-size: 16px;
+    }
+
+    .experiment-detail-image {
+        aspect-ratio: 16 / 9;
+    }
+
+    .experiment-section h2 {
+        font-size: 20px;
+    }
+}

@@ -2,6 +2,10 @@
 
 @section('title', 'Malý fyzik')
 
+@push('styles')
+    <link href="{{ asset('css/home.css') }}" rel="stylesheet">
+@endpush
+
 @section('content')
 
     <section class="hero-section">

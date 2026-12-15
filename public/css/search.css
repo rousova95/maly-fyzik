@@ -1,0 +1,45 @@
+/* Stránka výsledků vyhledávání */
+
+.search-results {
+    margin-bottom: 40px;
+}
+
+.search-results h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.search-description {
+    font-size: 16px;
+    color: #6b7280;
+    margin-bottom: 32px;
+}
+
+
+/* Štítky kategorií */
+
+.experiment-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.category-tag {
+    background-color: var(--category-color, #eeecfa);
+    color: #252b40;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+
+/* Mobilní zobrazení */
+
+@media (max-width: 767px) {
+    .search-results h1 {
+        font-size: 22px;
+    }
+}
