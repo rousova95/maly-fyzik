@@ -9,7 +9,7 @@ class SearchController extends Controller
 {
     public function index(Request $request)
     {
-        $query = trim($request->input('q', ''));
+        $query = trim($request->input('q') ?? '');
 
         $experiments = collect();
 
@@ -25,8 +25,7 @@ class SearchController extends Controller
                         ->orWhereHas('categories', function ($category) use ($query) {
                             $category->where('name_c', 'LIKE', '%' . $query . '%');
                         });
-                })
-                ->get();
+               })->orderBy('id')->paginate(6)->withQueryString();
         }
 
         return view('search', [

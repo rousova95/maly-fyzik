@@ -64,8 +64,7 @@ header .search-button {
     border-right: 2px solid currentColor;
     border-bottom: 2px solid currentColor;
     transform: rotate(45deg);
-    transition: transform 0.2s ease;
-}
+    }
 
 .category-menu[open] summary::after {
     transform: rotate(225deg);
@@ -80,9 +79,8 @@ header .search-button {
     margin-top: 10px;
     list-style: none;
     background-color: white;
-    border: 1px solid #e8e8ef;
+    border: 2px solid #787878;
     border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     z-index: 100;
 }
 
@@ -116,4 +114,45 @@ header .search-button {
 .search-button:hover {
     background-color: #ded9f5;
     color: #6254a3;
+}
+
+
+/* Stránkování */
+.pagination-wrapper nav > div:first-child {
+    display: none !important;
+}
+
+.pagination-wrapper nav > div:last-child {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100%;
+}
+
+.pagination-wrapper nav > div:last-child > div:first-child {
+    display: none;
+}
+
+.pagination {
+    justify-content: center;
+    margin-bottom: 0;
+}
+
+.pagination .page-link {
+    color: #5830a8;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #5830a8;
+    border-color: #5830a8;
+    color: white;
+}
+
+.pagination .page-link:hover {
+    background-color: #eeecfa;
+    color: #5830a8;
+}
+
+.pagination .page-item.active .page-link:hover {
+    background-color: #5830a8;
+    color: white;
 }

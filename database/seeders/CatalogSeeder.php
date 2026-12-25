@@ -455,10 +455,10 @@ class CatalogSeeder extends Seeder
                 'materials' => 'Plastový kelímek, voda, pevný provázek.',
 
                 'procedure' => "Požádej dospělého, aby vytvořil dva otvory naproti sobě u horního okraje kelímku.
-Protáhni otvory provázek a jeho konce pevně přivaž ke kelímku.
-Naplň kelímek částečně vodou.
-Uchop provázek a na volném prostranství roztoč kelímek ve svislém kruhu.
-Pozoruj, co se děje s vodou, když se kelímek dostane dnem vzhůru.",
+                                Protáhni otvory provázek a jeho konce pevně přivaž ke kelímku.
+                                Naplň kelímek částečně vodou.
+                                Uchop provázek a na volném prostranství roztoč kelímek ve svislém kruhu.
+                                Pozoruj, co se děje s vodou, když se kelímek dostane dnem vzhůru.",
 
                 'result' => 'Pokud se kelímek pohybuje dostatečně rychle, voda se nevylije ani v okamžiku, kdy je kelímek dnem vzhůru.',
 
@@ -479,17 +479,41 @@ Pozoruj, co se děje s vodou, když se kelímek dostane dnem vzhůru.",
                 'materials' => 'Dva stejně velké kousky plastelíny, dvě stejné krabičky od zápalek, papírový kapesník, podlouhlý podnos.',
 
                 'procedure' => "Z jednoho kousku plastelíny vytvoř kuličku a z druhého kostku.
-Jednu krabičku obal papírovým kapesníkem.
-Polož všechny čtyři předměty vedle sebe k jednomu okraji podnosu.
-Odhadni, který předmět se začne pohybovat jako první.
-Pomalu zvedej okraj podnosu, u kterého jsou předměty umístěné.
-Sleduj, v jakém pořadí se předměty začnou pohybovat, a porovnej výsledky se svým odhadem.",
+                                Jednu krabičku obal papírovým kapesníkem.
+                                Polož všechny čtyři předměty vedle sebe k jednomu okraji podnosu.
+                                Odhadni, který předmět se začne pohybovat jako první.
+                                Pomalu zvedej okraj podnosu, u kterého jsou předměty umístěné.
+                                Sleduj, v jakém pořadí se předměty začnou pohybovat, a porovnej výsledky se svým odhadem.",
 
                 'result' => 'Kulička se obvykle začne kutálet jako první. Neobalená krabička může sklouznout dříve než krabička obalená kapesníkem. Kostka z plastelíny se zpravidla začne pohybovat až při větším naklonění podnosu.',
 
                 'explanation' => 'Při pohybu předmětů po podnosu působí tření, které brání jejich vzájemnému pohybu. Velikost tření závisí na vlastnostech dotýkajících se povrchů. Obalením krabičky kapesníkem tyto vlastnosti změníme. Důležitý je také tvar předmětu. Kulička se může kutálet, zatímco kostka a krabičky se pohybují smykem. Odpor při kutálení bývá menší než při smýkání.',
 
                 'image_e' => 'images/experiments/zavody-na-skluzavce.png'
+            ]
+        );
+
+        $experiment->categories()->sync([$pohyb->id]);
+
+        // 18 – Mince pod tlakem
+        $experiment = Experiment::updateOrCreate(
+            ['title' => 'Mince pod tlakem'],
+            [
+                'introduction' => 'Záleží na tom, jakým způsobem zatlačíš minci do plastelíny? Vyzkoušej si, jak velikost plochy ovlivňuje tlak.',
+
+                'materials' => 'Dvě stejné mince, plastelína.',
+
+                'procedure' => "Rozděl plastelínu na dva stejně velké kusy a vytvaruj z nich stejně silné placky.
+                                Na první placku polož minci naplocho a na druhou postav minci na hranu.
+                                Odhadni, kterou minci bude snazší zatlačit do plastelíny.
+                                Postupně zatlač prstem na obě mince přibližně stejnou silou.
+                                Porovnej, jak hluboko se jednotlivé mince zabořily do plastelíny.",
+
+                'result' => 'Mince postavená na hraně se zaboří do plastelíny snadněji než mince položená naplocho.',
+
+                'explanation' => 'Tlak závisí na velikosti působící síly a velikosti plochy, na kterou tato síla působí. Čím menší je při stejné síle plocha, tím větší je tlak. Mince postavená na hraně se dotýká plastelíny menší plochou, a proto se do ní snadněji zaboří. Stejný princip využíváme například při krájení ostrým nožem nebo při zatloukání hřebíku.',
+
+                'image_e' => 'images/experiments/mince-pod-tlakem.png'
             ]
         );
 

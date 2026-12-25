@@ -8,7 +8,7 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $categories = Category::all();
+        $categories = Category::orderBy('id')->paginate(6);
 
         return view('home', [
             'categories' => $categories,

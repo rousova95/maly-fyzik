@@ -55,6 +55,10 @@
             </div>
         @endforeach
     </div>
+
+    <div class="mt-4 pagination-wrapper">
+    {{ $categories->links() }}
+</div>
 </section>
 
 @endsection

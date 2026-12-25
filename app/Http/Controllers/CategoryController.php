@@ -8,7 +8,7 @@ class CategoryController extends Controller
 {
     public function show(Category $category)
     {
-        $experiments = $category->experiments;
+        $experiments = $category->experiments()->orderBy('experiments.id')->paginate(6);
 
         return view('category', [
             'category' => $category,

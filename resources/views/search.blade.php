@@ -3,73 +3,77 @@
 @section('title', 'Vyhledávání | Malý fyzik')
 
 @push('styles')
-    <link href="{{ asset('css/cards.css') }}" rel="stylesheet">
-    <link href="{{ asset('css/search.css') }}" rel="stylesheet">
+<link href="{{ asset('css/cards.css') }}" rel="stylesheet">
+<link href="{{ asset('css/search.css') }}" rel="stylesheet">
 @endpush
 
 @section('content')
 
-    <section class="search-results">
+<section class="search-results">
 
-        <h1>Výsledky vyhledávání</h1>
+    <h1>Výsledky vyhledávání</h1>
 
-        @if ($query === '')
+    @if ($query === '')
 
-            <p>Zadej hledaný výraz.</p>
+    <p>Zadej hledaný výraz.</p>
 
-        @else
+    @else
 
-            <p class="search-description">
-                Výsledky pro výraz: {{ $query }}
-            </p>
+    <p class="search-description">
+        Výsledky pro výraz: {{ $query }}
+    </p>
 
-            <div class="row g-4">
+    <div class="row g-4">
 
-                @forelse ($experiments as $experiment)
+        @forelse ($experiments as $experiment)
 
-                    <div class="col-12 col-md-6 col-lg-4">
+        <div class="col-12 col-md-6 col-lg-4">
 
-                        <a class="experiment-card"
-                           href="{{ route('experiment.show', $experiment->id) }}">
+            <a class="experiment-card"
+                href="{{ route('experiment.show', $experiment->id) }}">
 
-                            <img class="experiment-card-image"
-                                 src="{{ asset($experiment->image_e) }}"
-                                 alt="{{ $experiment->title }}">
+                <img class="experiment-card-image"
+                    src="{{ asset($experiment->image_e) }}"
+                    alt="{{ $experiment->title }}">
 
-                            <div class="experiment-card-text">
+                <div class="experiment-card-text">
 
-                                <h3>{{ $experiment->title }}</h3>
-                                <p>{{ $experiment->introduction }}</p>
+                    <h3>{{ $experiment->title }}</h3>
+                    <p>{{ $experiment->introduction }}</p>
 
-                                <div class="experiment-categories">
+                    <div class="experiment-categories">
 
-                                    @foreach ($experiment->categories as $category)
+                        @foreach ($experiment->categories as $category)
 
-                                        <span class="category-tag"
-                                              style="--category-color: {{ $category->color_c }};">
-                                            {{ $category->name_c }}
-                                        </span>
+                        <span class="category-tag"
+                            style="--category-color: {{ $category->color_c }};">
+                            {{ $category->name_c }}
+                        </span>
 
-                                    @endforeach
-
-                                </div>
-
-                            </div>
-
-                        </a>
+                        @endforeach
 
                     </div>
 
-                @empty
 
-                    <p>Nebyly nalezeny žádné odpovídající experimenty.</p>
+                </div>
 
-                @endforelse
+            </a>
 
-            </div>
+        </div>
 
-        @endif
 
-    </section>
+        @empty
+
+        <p>Nebyly nalezeny žádné odpovídající experimenty.</p>
+
+        @endforelse
+
+    </div>
+
+   <div class="mt-4 pagination-wrapper">
+    {{ $experiments->links() }}
+</div>
+@endif
+</section>
 
 @endsection
